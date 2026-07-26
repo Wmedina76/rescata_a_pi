@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rescata a Pi — Desafío Lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- ================= PANTALLA DE INICIO ================= -->
+<section id="start-screen" class="screen active">
+  <div class="floating-bot" id="floatingBot">🤖</div>
+  <h1 class="title">RESCATA A <span class="pi-symbol">π</span></h1>
+  <p class="subtitle">Desafío Lineal</p>
+  <div class="menu-card">
+    <p class="creators">Un juego educativo de ecuaciones lineales</p>
+    <button class="btn btn-primary" id="playBtn">▶ Jugar</button>
+    <button class="btn btn-secondary" id="instructionsBtn">📖 Instrucciones</button>
+  </div>
+  <p class="footer-note">Unidad Educativa Particular Nobel · 10mo B · Matemática</p>
+</section>
+
+<!-- ================= INSTRUCCIONES ================= -->
+<section id="instructions-screen" class="screen">
+  <div class="panel">
+    <h2>📖 Instrucciones</h2>
+    <div class="story-box">
+      <p><strong>La historia:</strong> π ha sido atrapado por el <strong>Guardián de las Incógnitas</strong>
+      dentro de una fortaleza de cinco puertas selladas. Cada puerta solo se abre resolviendo
+      correctamente una ecuación lineal. ¡Tú eres la única esperanza de rescatarlo!</p>
+    </div>
+    <ul class="rules">
+      <li>🔑 Resuelve la ecuación de cada puerta para avanzar.</li>
+      <li>❤️ Tienes <strong>3 vidas</strong>. Pierdes una vida por cada respuesta incorrecta o si se acaba el tiempo.</li>
+      <li>⏱ Cada puerta tiene un <strong>temporizador</strong>: ¡resuelve antes de que se agote!</li>
+      <li>⭐ Ganas puntos por cada puerta superada. Las puertas finales valen más.</li>
+      <li>🏆 Libera a π abriendo las 5 puertas antes de quedarte sin vidas.</li>
+      <li>💡 Recuerda la propiedad uniforme de la igualdad: lo que suma pasa restando,
+      lo que multiplica pasa dividiendo.</li>
+    </ul>
+    <button class="btn btn-primary" id="backFromInstructions">⬅ Volver</button>
+  </div>
+</section>
+
+<!-- ================= JUEGO ================= -->
+<section id="game-screen" class="screen">
+  <div class="hud">
+    <div class="hud-left">
+      <div class="lives" id="livesDisplay"></div>
+    </div>
+    <div class="hud-center">
+      <div class="doors-progress" id="doorsProgress"></div>
+    </div>
+    <div class="hud-right">
+      <div class="score">⭐ <span id="scoreDisplay">0</span></div>
+    </div>
+  </div>
+
+  <div class="timer-bar-container">
+    <div class="timer-bar" id="timerBar"></div>
+  </div>
+
+  <div class="game-stage" id="gameStage">
+    <div class="scene" id="scene">
+      <div class="door-wrap">
+        <div class="door" id="doorEl">🚪</div>
+        <div class="lock" id="lockEl">🔒</div>
+      </div>
+      <div class="captive-bot" id="captiveBot">🤖<span class="chain">⛓</span></div>
+    </div>
+
+    <div class="level-tag" id="levelTag">Puerta 1 · Nivel Fácil</div>
+
+    <div class="equation-card">
+      <p class="equation" id="equationText">x + 8 = 15</p>
+      <form id="answerForm" autocomplete="off">
+        <input type="text" inputmode="numeric" id="answerInput" placeholder="x = ?" />
+        <button type="submit" class="btn btn-primary" id="submitBtn">Resolver</button>
+      </form>
+      <p class="feedback" id="feedbackText"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VICTORIA ================= -->
+<section id="victory-screen" class="screen">
+  <div class="panel victory-panel">
+    <div class="trophy">🏆</div>
+    <h2>¡Felicidades! Liberaste a π</h2>
+    <div class="freed-bot">🤖✨</div>
+    <p class="final-score">Puntaje total: <span id="finalScoreVictory">0</span> pts</p>
+    <p class="stars-rating" id="starsRating"></p>
+    <button class="btn btn-primary" id="replayBtnVictory">🔄 Jugar de nuevo</button>
+  </div>
+</section>
+
+<!-- ================= DERROTA ================= -->
+<section id="defeat-screen" class="screen">
+  <div class="panel defeat-panel">
+    <div class="broken">💔</div>
+    <h2>El Guardián de las Incógnitas ha ganado...</h2>
+    <p>π sigue atrapado. ¡No te rindas, inténtalo de nuevo!</p>
+    <p class="final-score">Puntaje obtenido: <span id="finalScoreDefeat">0</span> pts</p>
+    <p class="progress-note" id="defeatProgressNote"></p>
+    <button class="btn btn-primary" id="replayBtnDefeat">🔄 Reintentar</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
